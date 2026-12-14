@@ -298,6 +298,9 @@ python scripts/patch_modulus.py rsa search -e 10001 -n <HEX> -p 1 -L 4294967295 
 scripts/
 ├── patch_modulus.py          # CLI 入口：算法级 subcommand 分发（rsa/paillier/rabin/...）
 ├── patchcrypto/              # 通用框架
+│   ├── __init__.py           # 包初始化
+│   ├── constants.py          # 工具名、版本与默认参数常量
+│   ├── errors.py             # 共享异常类型
 │   ├── gmp.py                # GMP 后端 facade（原生优先，失败回退纯 Python）
 │   ├── _gmp_native.py        # 原生 GMP ctypes 绑定 (Mpz)
 │   ├── gmp_fallback.py       # 非 GMP 环境的纯 Python fallback 后端
@@ -309,10 +312,12 @@ scripts/
 │   ├── ec.py                 # 短 Weierstrass 曲线与 ECDSA 小倍数表
 │   ├── ed.py                 # Ed25519 Edwards 曲线与小倍数表
 │   ├── patchfile.py          # 二进制补丁（大/小端 N 存储）
+│   ├── generic_commands.py   # factor / patch / export 等通用子命令
 │   ├── args.py / output.py   # 共享 CLI 参数（含短名）、输出/错误处理
 │   ├── cli.py                # 算法自动发现、兼容别名、main
 │   └── selftest.py           # 自测
 ├── algorithms/
+│   ├── __init__.py           # 包初始化
 │   ├── rsa.py                # RSA: search / calc-d / export
 │   ├── paillier.py           # Paillier: search / calc (lambda, mu, g)
 │   ├── rabin.py              # Rabin: search / calc (trapdoor factors)
